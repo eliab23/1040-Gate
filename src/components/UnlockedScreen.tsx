@@ -38,7 +38,7 @@ export default function UnlockedScreen({
     const status = REASON_LABELS[unlockReason];
     const languageLabel = LANGUAGE_OPTIONS.find((l) =>l.code === settings.language)?.label ??'English';
      return (
-        <div>
+        <div className="space-y-6 py-4 text-center">
             {/* Checkmark Badge */}
             <div className="mx-auto flex h-16 w-16 items-center  justify-center rounded-full border border-[#F59E0B]/50 bg-[#F59E0B]/15 text-2xl text-[#F59E0B]">
                 ✓
@@ -52,11 +52,11 @@ export default function UnlockedScreen({
              </div>
 
              {/* Active session Summary */}
-             <div className="rounded-2xl border border-[#F8FAFC]/15 bg-[#F8FAFC]/5 p-4 textxs text-[#F8FAFC]/75 space-y-1">
+             <div className="rounded-2xl border border-[#F8FAFC]/15 bg-[#F8FAFC]/5 p-4 text-xs text-[#F8FAFC]/75 space-y-1">
                 <p>
                     Mode:{' '}
                     <span className="font-medium text-[#F59E0B]">
-                        {settings.mode == 'shared' ? 'SharedBlessing': 'Personal'}
+                        {settings.mode == 'shared' ? 'Shared Blessing': 'Personal'}
                     </span>
                 </p>
                 <p>
@@ -66,7 +66,7 @@ export default function UnlockedScreen({
              </div>
 
              {/* Actions */}
-             <div>
+             <div className="space-y-3 pt-2">
                 <button 
                     type="button"
                     onClick={onLockAgain}
