@@ -17,5 +17,6 @@ export interface GateSettings{
  mode: PrayerMode;
  language: Language;
  selectedPresetId: string;
- customPrayer: string;
+ customPrayer: Record<Language,string>;
 }
+export type UnlockReason = 'voice' | 'manual' | 'bypass' | 'direct';

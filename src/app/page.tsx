@@ -1,13 +1,25 @@
 'use client'
 import SettingsScreen from "@/components/SettingsScreen";
 import { DEFAULT_SETTINGS } from "@/data/prayers";
-import { GateSettings, ScreenState } from "@/types/prayerGate";
-import Image from "next/image";
+import { GateSettings, ScreenState, UnlockReason } from "@/types/prayerGate";
 import { useState } from "react";
+import KeypadScreen from "@/components/KeypadScreen";
+import PrayerScreen from "@/components/PrayerScreen";
+import UnlockedScreen from "@/components/UnlockedScreen";
 
 export default function Home() {
   const [settings, setSettings] = useState<GateSettings>(DEFAULT_SETTINGS);
-  const [screen, setScreen] = useState<ScreenState>('settings');  return (
+  const [screen, setScreen] = useState<ScreenState>('settings');
+  const [unlockReason, setUnlockReason] = useState<UnlockReason>('direct');
+
+  function handleKeypadSuccess() {
+    if(settings.enabled) {
+      setScreen('prayer');
+    } else {
+      setScreen('unlocked');
+    }
+  }
+  return (
     <main className="min-h-screen flex items-center justify-center p-4 bg-[#0f172a] text-[#f8fafc]">
       <div className="w-full max-w-md rounded-3xl border border-[#f8fafc]/15 bg-[#0f172a] p-6 shadow-2xl">
         <header className="flex items-center justify-between border-b border-[#f8fafc]/10 pb-4 mb-6">
@@ -29,11 +41,33 @@ export default function Home() {
             onChange={setSettings}
             onOpenKeypad={() => setScreen('keypad')}/>
         )}
-        <div className="py-12 text-center">
-          <p className="text-sm text-[#f8fafc]/70">
-            Our calm lock-screen frame is ready. Next, we will build the Settings screen here.
-          </p>
-        </div>
+        {screen ==='keypad' && (
+          <KeypadScreen 
+            gateEnabled={settings.enabled}
+            onSuccess={handleKeypadSuccess}
+            onOpenSettings={() => setScreen('settings')}/>
+        )}
+       
+       {screen === 'prayer' && (
+        <PrayerScreen 
+            settings={settings}
+            onUnlock={(method) => {
+              setUnlockReason(method);
+              setScreen('unlocked');}}
+            onBypass={() => {
+              setUnlockReason('bypass');
+              setScreen('unlocked');}}
+            />
+       )}
+
+       {screen === 'unlocked' && (
+          <UnlockedScreen 
+           settings={settings}
+           unlockReason={unlockReason}
+           onLockAgain={() => setScreen('keypad')}
+           onOpenSettings={() => setScreen('settings')}
+           />
+        )}
       </div>
     </main>
     

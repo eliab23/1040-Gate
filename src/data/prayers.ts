@@ -51,11 +51,34 @@ export const PRAYER_PRESETS: PrayerPreset[] = [
             },
     },
 ];
+export const CUSTOM_PRAYER_LABELS:Record<Language,
+{title: string; subtitle:string; placeholder:string}>
+= {
+    en:{
+        title: 'Custom Prayer',
+        subtitle: 'Write your own prayer text',
+        placeholder: 'Write your custom prayer in English...',
+    },
+    am: {
+        title: 'የግል ጸሎት',
+        subtitle: 'የራስዎን ጸሎት በአማርኛ ይጻፉ',
+        placeholder: 'የራስዎን ጸሎት በአማርኛ እዚህ ይጻፉ...',
+   },
+   om: {
+        title: 'Kadhaa Dhuunfaa',
+        subtitle: 'Barreeffama kadhaa keessanii barreessaa',
+        placeholder: 'Kadhaa keessan Afaan Oromootiin asitti barreessaa...',
+    },
+}
 
 export const DEFAULT_SETTINGS: GateSettings = {
     enabled: false,
     mode: 'personal',
     language: 'en',
     selectedPresetId: 'only-savior',
-    customPrayer: '',
+    customPrayer: {
+        en: '',
+        am: '',
+        om: '',
+    },
 }
