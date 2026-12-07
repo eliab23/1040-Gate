@@ -72,6 +72,7 @@ export default function PrayerScreen({
   const [voiceMessage, setVoiceMessage] = useState('');
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const [wrongCount, setWrongCount] =  useState(0);
+  const [voiceVerified, setVoiceVerified] = useState(false);
 
   // Pick the active prayer title and text based on settings
   const selectedPreset = PRAYER_PRESETS.find(
@@ -110,6 +111,7 @@ export default function PrayerScreen({
     setVoiceMessage('');
     setHeardText('');
     setWrongCount(0);
+    setVoiceVerified(false);
 
     const speechWindow = window as unknown as {
       SpeechRecognition?: new () => SpeechRecognitionInstance;
@@ -143,7 +145,10 @@ export default function PrayerScreen({
 
       if (analysis.isMatch) {
         stopListening();
-        onUnlock('voice');
+        setVoiceVerified(true);
+        setVoiceMessage(
+          '✓ Prayer recognized! Click "I Finished Praying - Unlock" when you are ready.'
+        );
         return;
       }
       if (analysis.wrongCount >= MAX_WRONG_WORDS){
@@ -199,15 +204,15 @@ export default function PrayerScreen({
         </p>
       </div>
        
-    {/* Voice Unlock Section */}
+    {/* Finish Button (Works for both Silent/public &after voice*/}
     <button
       type='button'
       onClick={() => {
         stopListening();
-        onUnlock('manual');
+        onUnlock(voiceVerified ? 'voice':'manual');
       }}
       className='w-full rounded-2xl bg-[#F59E0B] py-3.5 text-sm font-semibold text-[#0F172A] transition-opacity hover:opacity-90'>
-      I Finished Praying -Unlock (Silent / Public)
+      I Finished Praying - Unlock
     </button>
 
     {/* Optional Voice Unlock Section */}
@@ -244,15 +249,7 @@ export default function PrayerScreen({
 
     {/* Manual Falback & Urgent Bypass */}
     <div className='space-y-2 pt-2 border-t border-[#F8FAFC]/10'>
-        <button
-            type='button'
-            onClick={() => {
-                stopListening();
-                onUnlock('manual');
-            }}
-            className='w-full rounded-xl border border-[#F8FAFC]/20 py-3 text-sm font-medium text-[#F8FAFC] transition-colors hover:border-[#F59E0B] hover:text-[#F59E0B]'>
-            I Have Prayed - Unlock
-        </button>
+        
         <button
             type='button'
             onClick={() => {
