@@ -81,4 +81,10 @@ export const DEFAULT_SETTINGS: GateSettings = {
         am: '',
         om: '',
     },
-}
+    sharedTarget: '10/40 Window Nations',
+    selectedNationId: 'ethiopia',
+    voiceCheckEnable: false,
+    alarm1040Enabled: false,
+    alarm1040Pmenabled: false,
+    audioPrayerEnabled: false,
+};

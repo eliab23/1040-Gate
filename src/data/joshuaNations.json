@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ethiopia",
+    "name": "Ethiopia",
+    "region": "Horn of Africa",
+    "lat": 9.15,
+    "lng": 40.49,
+    "population": 129700000,
+    "percentUnreached": 29.0,
+    "percentEvangelical": 21.5,
+    "primaryLanguage": "Amharic / Afaan Oromo",
+    "primaryReligion": "Christianity / Islam",
+    "salvationPrayer": {
+      "en": "Lord Jesus, reach every unreached people group across Ethiopia with the Good News so all may know You as the only Savior. Amen.",
+      "am": "ጌታ ኢየሱስ ሆይ፣ በኢትዮጵያ ያሉ ላልደረሳቸው ሕዝቦች ሁሉ ወንጌልህ ይድረስ፤ ሁሉም አንተን ብቸኛ አዳኝ አድርገው ያውቁህ ዘንድ ጸጋህን አብዛ። አሜን።",
+      "om": "Yaa Gooftaa Yesuus, gosa saba Itoophiyaa keessatti Wangeelli hin geenye hundaan misiraachoo kee gahi; hundi si Fayyisaa tokkicha akka beekan gargaari. Ameen."
+    }
+  },
+  {
+    "id": "somalia",
+    "name": "Somalia",
+    "region": "Horn of Africa",
+    "lat": 5.15,
+    "lng": 46.2,
+    "population": 18700000,
+    "percentUnreached": 99.8,
+    "percentEvangelical": 0.03,
+    "primaryLanguage": "Somali",
+    "primaryReligion": "Islam",
+    "salvationPrayer": {
+      "en": "Father, bring peace, hope, and the light of Jesus Christ to Somalia so many hear the Gospel and trust Him as Savior. Amen.",
+      "am": "አባት ሆይ፣ ለሶማሊያ ሰላምን፣ ተስፋንና የኢየሱስ ክርስቶስን ብርሃን አምጣ፤ ብዙዎችም ወንጌልን ሰምተው በእርሱ ይመኑ። አሜን።",
+      "om": "Yaa Abbaa, Somaaliyaaf nagaa, abdii fi ifa Yesuus Kiristoos fidi; namoonni hedduun Wangeela dhagahanii Fayyisaa isaanii godhanii akka fudhatan gargaari. Ameen."
+    }
+  },
+  {
+    "id": "egypt",
+    "name": "Egypt",
+    "region": "North Africa",
+    "lat": 26.82,
+    "lng": 30.8,
+    "population": 114500000,
+    "percentUnreached": 88.0,
+    "percentEvangelical": 0.7,
+    "primaryLanguage": "Arabic",
+    "primaryReligion": "Islam",
+    "salvationPrayer": {
+      "en": "Lord Jesus, reveal Your love across Egypt and open hearts to know You as the Way, the Truth, and the Life. Amen.",
+      "am": "ጌታ ኢየሱስ ሆይ፣ ፍቅርህን በግብጽ ሁሉ ግለጥ፤ አንተን መንገድ፣ እውነትና ሕይወት አድርገው ያውቁህ ዘንድ ልቦችን ክፈት። አሜን።",
+      "om": "Yaa Gooftaa Yesuus, jaalala kee Gibxii keessatti mul'isi; karaa, dhugaa fi jireenya ta'uu kee akka beekaniif garaa namootaa bani. Ameen."
+    }
+  },
+  {
+    "id": "turkey",
+    "name": "Türkiye",
+    "region": "Middle East",
+    "lat": 38.96,
+    "lng": 35.24,
+    "population": 86200000,
+    "percentUnreached": 99.7,
+    "percentEvangelical": 0.02,
+    "primaryLanguage": "Turkish",
+    "primaryReligion": "Islam",
+    "salvationPrayer": {
+      "en": "Jesus Christ, strengthen believers in Türkiye and draw millions to discover salvation in Your name alone. Amen.",
+      "am": "ኢየሱስ ክርስቶስ ሆይ፣ በቱርክ ያሉ አማኞችን አበርታ፤ ሚሊዮኖችም በስምህ ብቻ ያለውን መዳን እንዲያገኙ ሳባቸው። አሜን።",
+      "om": "Yaa Yesuus Kiristoos, amantoota Turkii jiran jabeessi; miliyoononnis maqaa kee qofaan fayyina akka argatan gara keetti harkisi. Ameen."
+    }
+  },
+  {
+    "id": "india",
+    "name": "India",
+    "region": "South Asia",
+    "lat": 20.59,
+    "lng": 78.96,
+    "population": 1441700000,
+    "percentUnreached": 94.0,
+    "percentEvangelical": 2.1,
+    "primaryLanguage": "Hindi",
+    "primaryReligion": "Hinduism",
+    "salvationPrayer": {
+      "en": "Father, send laborers to every unreached village in India so families hear the Gospel and accept Jesus as Savior. Amen.",
+      "am": "አባት ሆይ፣ በሕንድ ወዳሉ ላልደረሳቸው መንደሮች ሁሉ ሠራተኞችን ላክ፤ ቤተሰቦችም ወንጌልን ሰምተው ኢየሱስን አዳኝ አድርገው ይቀበሉ። አሜን።",
+      "om": "Yaa Abbaa, gandoota Hindii keessatti Wangeelli hin geenye hundatti hojjettoota ergi; maatiin hundi Wangeela dhagahanii Yesuusiin Fayyisaa godhanii haa fudhatan. Ameen."
+    }
+  },
+  {
+    "id": "indonesia",
+    "name": "Indonesia",
+    "region": "Southeast Asia",
+    "lat": -0.79,
+    "lng": 113.92,
+    "population": 279800000,
+    "percentUnreached": 68.0,
+    "percentEvangelical": 3.1,
+    "primaryLanguage": "Indonesian",
+    "primaryReligion": "Islam",
+    "salvationPrayer": {
+      "en": "Lord Jesus, shine Your Gospel across the islands of Indonesia so every people group knows Your grace and salvation. Amen.",
+      "am": "ጌታ ኢየሱስ ሆይ፣ የኢንዶኔዥያ ደሴቶች ሁሉ ጸጋህንና መዳንህን ያውቁ ዘንድ የወንጌልህ ብርሃን በላያቸው ይብራ። አሜን።",
+      "om": "Yaa Gooftaa Yesuus, odoolota Indoneeshiyaa hundaa irratti ifni Wangeela keetii haa ifu; saba hundis ayyaanaa fi fayyina kee haa beeku. Ameen."
+    }
+  }
+]

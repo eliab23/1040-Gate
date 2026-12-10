@@ -1,5 +1,7 @@
 'use client';
 
+import NationMapCard from '@/components/NationMapCard';
+import { getNationById } from '@/data/nations';
 import { useEffect, useRef, useState } from 'react';
 import {
   CUSTOM_PRAYER_LABELS,
@@ -8,10 +10,13 @@ import {
 } from '@/data/prayers';
 import { GateSettings } from '@/types/prayerGate';
 
+
 interface PrayerScreenProps {
+  onSelectNation?: (nationId: string) => void;
   settings: GateSettings;
   onUnlock: (method:'voice' | 'manual') => void;
   onBypass: () => void;
+  
 }
 
 // Minimal browser Web Speech API types
@@ -66,6 +71,7 @@ export default function PrayerScreen({
   settings,
   onUnlock,
   onBypass,
+  onSelectNation,
 }: PrayerScreenProps) {
   const [listening, setListening] = useState(false);
   const [heardText, setHeardText] = useState('');
@@ -73,6 +79,7 @@ export default function PrayerScreen({
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const [wrongCount, setWrongCount] =  useState(0);
   const [voiceVerified, setVoiceVerified] = useState(false);
+  const activeNation = getNationById(settings.selectedNationId);
 
   // Pick the active prayer title and text based on settings
   const selectedPreset = PRAYER_PRESETS.find(
@@ -196,7 +203,10 @@ export default function PrayerScreen({
           {prayerTitle}
         </h2>
       </div>
-
+      <NationMapCard
+        nation={activeNation}
+        onSelectNation={onSelectNation}
+      />
       {/* Prayer Card */}
       <div className='rounded-2xl border border-[#F8FAFC]/15  bg-[#F8FAFC]/5 p-5'>
         <p className="text-base leading-relaxed text-[#F8FAFC]">
